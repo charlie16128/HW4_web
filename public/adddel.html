@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>新增/修改大麥克價格</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+  <style>
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #555;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #eee;
+      border-radius: 8px;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+    .form-group input:focus {
+      border-color: #ffbc0d;
+      outline: none;
+    }
+    .btn-container {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+    }
+    .submit-btn {
+      flex: 2;
+      background-color: #e60012;
+      color: white;
+      border: none;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .back-btn {
+      flex: 1;
+      background-color: #eee;
+      color: #333;
+      text-decoration: none;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      text-align: center;
+      font-weight: bold;
+    }
+    .message {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      display: none;
+    }
+    .success {
+      background-color: #d4edda;
+      color: #155724;
+      display: block;
+    }
+    .error {
+      background-color: #f8d7da;
+      color: #721c24;
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="main-container">
+    <div class="header-container">
+      <div class="title-box">
+        <h1 class="page-title">🍔 數據管理：新增/修改價格</h1>
+      </div>
+    </div>
+
+    <div class="card">
+      <form id="mgmtForm">
+        <div class="form-group">
+          <label for="year">年份</label>
+          <input type="number" id="year" name="year" min="1967" max="2100" placeholder="例如: 1999" required>
+        </div>
+        <div class="form-group">
+          <label for="price">價格 (TWD)</label>
+          <input type="number" id="price" name="price" min="1" placeholder="例如: 50" required>
+        </div>
+        <div class="form-group">
+          <label for="category">類別</label>
+          <select id="category" name="category" required>
+            <option value="單點">單點 (Single)</option>
+            <option value="套餐">套餐 (Meal)</option>
+          </select>
+        </div>
+        
+        <div id="msgBox" class="message"></div>
+
+        <div class="btn-container">
+          <a href="/" class="back-btn">回首頁</a>
+          <button type="submit" class="submit-btn">儲存資料</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('mgmtForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msgBox = document.getElementById('msgBox');
+      const formData = {
+        year: parseInt(document.getElementById('year').value),
+        price: parseFloat(document.getElementById('price').value),
+        category: document.getElementById('category').value
+      };
+
+      msgBox.className = 'message';
+      msgBox.textContent = '處理中...';
+      msgBox.style.display = 'block';
+
+      try {
+        const response = await fetch('/api/price', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formData)
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+          msgBox.className = 'message success';
+          msgBox.textContent = `成功！${formData.year} 年資料已儲存（含自動補齊）。`;
+          if (result.count > 1) {
+            msgBox.textContent += ` 共影響 ${result.count} 筆記錄。`;
+          }
+        } else {
+          throw new Error(result.error || '儲存失敗');
+        }
+      } catch (error) {
+        msgBox.className = 'message error';
+        msgBox.textContent = '錯誤: ' + error.message;
+      }
+    });
+  </script>
+</body>
+
+</html>

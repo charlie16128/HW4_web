@@ -1,0 +1,15 @@
+id: sync-google-sheets-data
+title: 同步 Google 試算表資料
+description: 從指定的 Google Sheets CSV 連結抓取大麥克指數資料，並更新資料庫。
+status: in-progress
+createdAt: 2024-05-12T00:00:00.000Z
+artifacts:
+  - id: proposal
+    status: todo
+  - id: design
+    status: todo
+  - id: tasks
+    status: todo
+apply:
+  requires:
+    - tasks

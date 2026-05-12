@@ -1,0 +1,61 @@
+<html>
+
+<head>
+  <title>大麥克價格趨勢查詢</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <div class="main-container">
+    <div class="header-container">
+      <div class="title-box">
+        <h1 class="page-title">🍔 大麥克歷史價格查詢系統</h1>
+        <div class="btn-group">
+          <button id="syncBtn" class="sync-btn" title="從 Google 試算表同步資料">🔄 同步試算表</button>
+          <a href="/adddel.html" class="admin-btn">管理資料</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card">
+      <div class="search-sections">
+        <section class="search-section">
+          <h3>單年查詢</h3>
+          <form id="searchForm">
+            <div class="search-container">
+              <input type="number" id="yearInput" name="year" min="2003" max="2026" placeholder="年份 (例如: 2026)">
+              <button type="submit">查詢</button>
+            </div>
+          </form>
+        </section>
+
+        <hr>
+
+        <section class="search-section">
+          <h3>跨年範圍趨勢查詢</h3>
+          <form id="rangeSearchForm">
+            <div class="search-container range-search">
+              <input type="number" id="startYear" name="startYear" min="2003" max="2026" value="2003" placeholder="開始年份" required>
+              <span class="separator">至</span>
+              <input type="number" id="endYear" name="endYear" min="2003" max="2026" value="2026" placeholder="結束年份" required>
+              <button type="submit">查詢趨勢</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <div class="chart-container" style="position: relative; height:40vh; width:100%; display:none;" id="chartWrapper">
+        <canvas id="priceChart"></canvas>
+      </div>
+
+      <div id="results" class="results-container">
+        <!-- 查詢結果將顯示在此處 -->
+      </div>
+    </div>
+  </div>
+
+  <script src="/javascripts/main.js"></script>
+</body>
+
+</html>
